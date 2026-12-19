@@ -1,16 +1,13 @@
 [project]
 name = "codeguard"
 version = "0.1.0"
-description = "Add your description here"
+description = "An AI-assisted software testing system"
 readme = "README.md"
 authors = [
     { name = "shouryatyagi", email = "shouryatyagi202@gmail.com" }
 ]
 requires-python = ">=3.12"
 dependencies = []
-
-[project.scripts]
-codeguard = "codeguard:main"
 
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]
@@ -21,3 +18,15 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.8",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

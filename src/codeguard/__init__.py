@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from codeguard!")
+"""CodeGuard: an AI-assisted software testing system."""
